@@ -28,6 +28,7 @@ const digitaliseringskategorier: Record<NonNullable<VurderingerDriftsinfo['digit
   SØKNAD: 'Søknad',
   TILBAKEKREVING_HENDELSE: 'Tilbakekreving hendelse',
   UFØRE_VEDTAK_HENDELSE: 'Uføre vedtak hendelse',
+  SØKNAD_UTENLANDSOPPHOLD: 'Søknad utenlandsopphold',
 };
 
 const formaterBoolskVerdi = (verdi: boolean | null | undefined): string => {
