@@ -183,7 +183,7 @@ export const OppgavefilterSkjema = ({ eksisterendeFilter, alleAvklaringsbehov, o
       />
 
       <Select label="Type" size="small" value={type} onChange={(e) => setType(e.target.value as FilterType)}>
-        {(['GENERELL', 'ALLE_OPPGAVER', 'KVALITETSSIKRING'] as const).map((t) => (
+        {(['GENERELL', 'ALLE_OPPGAVER', 'KVALITETSSIKRING', 'HASTEMARKERING'] as const).map((t) => (
           <option key={t} value={t}>
             {t}
           </option>
