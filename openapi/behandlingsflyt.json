@@ -324,6 +324,7 @@
               "VURDER_OPPHOLDSKRAV",
               "VURDER_RETTIGHETSPERIODE",
               "VURDER_SYKEPENGEERSTATNING",
+              "VURDER_SØKNAD_UTENLANDSOPPHOLD",
               "VURDER_YRKESSKADE"
             ],
             "nullable": false,
@@ -434,6 +435,7 @@
                 "SAMORDNING_OG_AVREGNING",
                 "SYKDOM_ARBEVNE_BEHOV_FOR_BISTAND",
                 "SØKNAD_TRUKKET",
+                "SØKNAD_UTENLANDSOPPHOLD",
                 "UTENLANDSOPPHOLD_FOR_SOKNADSTIDSPUNKT",
                 "UTVID_VEDTAKSLENGDE",
                 "VEDTAKSLENGDE_MANUELT",
@@ -474,6 +476,7 @@
               "OPPFØLGINGSOPPGAVE_SAMORDNING_GRADERING",
               "SVAR_FRA_KLAGEINSTANS",
               "SØKNAD",
+              "SØKNAD_UTENLANDSOPPHOLD",
               "TILBAKEKREVING_HENDELSE",
               "UFØRE_VEDTAK_HENDELSE",
               "UTVID_VEDTAKSLENGDE"
@@ -525,6 +528,14 @@
             "uniqueItems": true
           },
           "perioderUgyldigVurdering": {
+            "items": {
+              "$ref": "#/components/schemas/no.nav.aap.komponenter.type.Periode"
+            },
+            "nullable": true,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "perioderVilkåretErRelevant": {
             "items": {
               "$ref": "#/components/schemas/no.nav.aap.komponenter.type.Periode"
             },
@@ -817,6 +828,7 @@
               "PDL_HENDELSE_FOLKEREGISTERIDENT",
               "SYKEPENGE_VEDTAK_HENDELSE",
               "SØKNAD",
+              "SØKNAD_UTENLANDSOPPHOLD",
               "TILBAKEKREVING_HENDELSE",
               "UFØRE_VEDTAK_HENDELSE"
             ],
@@ -1398,6 +1410,7 @@
               "VURDER_OPPHOLDSKRAV",
               "VURDER_RETTIGHETSPERIODE",
               "VURDER_SYKEPENGEERSTATNING",
+              "VURDER_SØKNAD_UTENLANDSOPPHOLD",
               "VURDER_YRKESSKADE"
             ],
             "nullable": false,
@@ -1494,6 +1507,7 @@
               "4102",
               "4201",
               "4301",
+              "4401",
               "5001",
               "5002",
               "5003",
@@ -1682,6 +1696,7 @@
               "VURDER_OPPHOLDSKRAV",
               "VURDER_RETTIGHETSPERIODE",
               "VURDER_SYKEPENGEERSTATNING",
+              "VURDER_SØKNAD_UTENLANDSOPPHOLD",
               "VURDER_YRKESSKADE"
             ],
             "nullable": false,
@@ -2011,7 +2026,7 @@
   "info": {
     "description": "For å teste API i dev, besøk\n<a href=\"https://azure-token-generator.intern.dev.nav.no/api/m2m?aud=dev-gcp:aap:behandlingsflyt\">Token Generator</a> for å få token.",
     "title": "AAP - Behandlingsflyt",
-    "version": "8f3faa343055d1cac898a57b021ed1f74eb0d211"
+    "version": "b6031fdb5bf265c694c39a17bf78b87e60f0d32b"
   },
   "openapi": "3.0.0",
   "paths": {
@@ -3024,6 +3039,7 @@
                 "VURDER_OPPHOLDSKRAV",
                 "VURDER_RETTIGHETSPERIODE",
                 "VURDER_SYKEPENGEERSTATNING",
+                "VURDER_SØKNAD_UTENLANDSOPPHOLD",
                 "VURDER_YRKESSKADE"
               ],
               "nullable": false,
@@ -3118,6 +3134,7 @@
                 "VURDER_OPPHOLDSKRAV",
                 "VURDER_RETTIGHETSPERIODE",
                 "VURDER_SYKEPENGEERSTATNING",
+                "VURDER_SØKNAD_UTENLANDSOPPHOLD",
                 "VURDER_YRKESSKADE"
               ],
               "nullable": false,
