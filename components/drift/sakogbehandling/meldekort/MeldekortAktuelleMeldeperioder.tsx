@@ -1,7 +1,7 @@
 import { Box, Button, Heading, HStack, Table } from '@navikt/ds-react';
 import { Alert } from 'components/felles/alert/Alert.tsx';
 import type { AktuelleMeldeperioderDriftsinfo } from 'lib/types/meldekort';
-import { formaterPeriode } from 'lib/utils/date';
+import { formaterPeriode, formaterPeriodeMedUkenummer } from 'lib/utils/date';
 import { oppdaterMeldeperioder } from 'lib/clientApi';
 import { useState } from 'react';
 
@@ -77,10 +77,10 @@ export const MeldekortAktuelleMeldeperioder = ({
               >
                 <Table.DataCell>{rad.antallUbesvarteMeldeperioder}</Table.DataCell>
                 <Table.DataCell>
-                  {rad.manglerOpplysninger ? formaterPeriode(rad.manglerOpplysninger) : '–'}
+                  {rad.manglerOpplysninger ? formaterPeriodeMedUkenummer(rad.manglerOpplysninger) : '–'}
                 </Table.DataCell>
                 <Table.DataCell>
-                  {rad.nesteMeldeperiode ? formaterPeriode(rad.nesteMeldeperiode.meldeperioden) : '–'}
+                  {rad.nesteMeldeperiode ? formaterPeriodeMedUkenummer(rad.nesteMeldeperiode.meldeperioden) : '–'}
                 </Table.DataCell>
                 <Table.DataCell>
                   {rad.nesteMeldeperiode ? formaterPeriode(rad.nesteMeldeperiode.meldevindu) : '–'}
