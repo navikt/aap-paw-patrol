@@ -1,4 +1,4 @@
-import { format } from 'date-fns';
+import { format, getISOWeek } from 'date-fns';
 import { nb } from 'date-fns/locale';
 import type { Periode } from 'lib/types/felles';
 
@@ -26,6 +26,16 @@ export function formaterPeriode(periode: Periode): string {
     return `${formaterDatoForFrontend(periode.fom)} - `;
   } else if (periode.fom && periode.tom) {
     return `${formaterDatoForFrontend(periode.fom)} - ${formaterDatoForFrontend(periode.tom)}`;
+  } else {
+    return '';
+  }
+}
+
+export function formaterPeriodeMedUkenummer(periode: Periode): string {
+  if (periode.fom && !periode.tom) {
+    return `${formaterDatoForFrontend(periode.fom)} - (${getISOWeek(periode.fom)})`;
+  } else if (periode.fom && periode.tom) {
+    return `${formaterDatoForFrontend(periode.fom)} - ${formaterDatoForFrontend(periode.tom)} (${getISOWeek(periode.fom)} - ${getISOWeek(periode.tom)})`;
   } else {
     return '';
   }

@@ -3,7 +3,7 @@ import { Box, Heading, Table } from '@navikt/ds-react';
 import { Alert } from 'components/felles/alert/Alert.tsx';
 import type { SortState } from '@navikt/ds-react';
 import type { UtfyllingDriftsinfo } from 'lib/types/meldekort';
-import { formaterDatoMedTidspunktSekunderForFrontend, formaterPeriode } from 'lib/utils/date';
+import { formaterDatoMedTidspunktSekunderForFrontend, formaterPeriodeMedUkenummer } from 'lib/utils/date';
 
 export const MeldekortUtfyllinger = ({ utfyllinger }: { utfyllinger: UtfyllingDriftsinfo[] }) => {
   const [sort, setSort] = useState<SortState | undefined>({ orderBy: 'sistEndret', direction: 'descending' });
@@ -58,7 +58,7 @@ export const MeldekortUtfyllinger = ({ utfyllinger }: { utfyllinger: UtfyllingDr
                 <Table.DataCell>{utfylling.referanse}</Table.DataCell>
                 <Table.DataCell>{utfylling.fagsak.system}</Table.DataCell>
                 <Table.DataCell>{utfylling.fagsak.nummer.asString}</Table.DataCell>
-                <Table.DataCell>{formaterPeriode(utfylling.periode)}</Table.DataCell>
+                <Table.DataCell>{formaterPeriodeMedUkenummer(utfylling.periode)}</Table.DataCell>
                 <Table.DataCell>{utfylling.flyt}</Table.DataCell>
                 <Table.DataCell>{utfylling.aktivtSteg}</Table.DataCell>
                 <Table.DataCell>

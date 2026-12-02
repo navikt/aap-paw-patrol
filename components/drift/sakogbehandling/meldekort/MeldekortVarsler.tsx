@@ -1,7 +1,7 @@
 import { Box, Heading, Table } from '@navikt/ds-react';
 import { Alert } from 'components/felles/alert/Alert.tsx';
 import type { Varsel } from 'lib/types/meldekort';
-import { formaterDatoMedTidspunktSekunderForFrontend, formaterPeriode } from 'lib/utils/date';
+import { formaterDatoMedTidspunktSekunderForFrontend, formaterPeriodeMedUkenummer } from 'lib/utils/date';
 
 export const MeldekortVarsler = ({ varsler }: { varsler: Varsel[] }) => {
   const sorterteVarlser = [...varsler].sort((a, b) => a.sendingstidspunkt.localeCompare(b.sendingstidspunkt));
@@ -40,7 +40,7 @@ export const MeldekortVarsler = ({ varsler }: { varsler: Varsel[] }) => {
                 <Table.DataCell>{varsel.varselId}</Table.DataCell>
                 <Table.DataCell>{varsel.typeVarsel}</Table.DataCell>
                 <Table.DataCell>{varsel.typeVarselOm}</Table.DataCell>
-                <Table.DataCell>{formaterPeriode(varsel.forPeriode)}</Table.DataCell>
+                <Table.DataCell>{formaterPeriodeMedUkenummer(varsel.forPeriode)}</Table.DataCell>
                 <Table.DataCell>{varsel.status}</Table.DataCell>
                 <Table.DataCell>{formaterDatoMedTidspunktSekunderForFrontend(varsel.sendingstidspunkt)}</Table.DataCell>
                 <Table.DataCell>{formaterDatoMedTidspunktSekunderForFrontend(varsel.opprettet)}</Table.DataCell>
