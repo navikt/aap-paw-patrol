@@ -544,7 +544,7 @@
   "info": {
     "description": "For å teste API i dev, besøk\n<a href=\"https://tokenx-token-generator.intern.dev.nav.no/api/obo?aud=dev-gcp:aap:meldekort-backend\">Token Generator</a> for å få token.",
     "title": "AAP - Meldekort",
-    "version": "8f4f1c258073bdc2f554ea8d15b502d8f32c540d"
+    "version": "edd0f62e2a495e90a32cd5bfbc40b94b2aba20b3"
   },
   "openapi": "3.0.0",
   "paths": {

@@ -645,7 +645,7 @@ export interface components {
              * @example 2025-04-01
              */
             behandlingOpprettetTom?: string | null;
-            behandlingstyper: ("AKTIVITETSPLIKT" | "AKTIVITETSPLIKT_11_9" | "DOKUMENT_HÅNDTERING" | "FORDELING" | "FØRSTEGANGSBEHANDLING" | "JOURNALFØRING" | "KLAGE" | "OPPFØLGINGSBEHANDLING" | "REVURDERING" | "SVAR_FRA_ANDREINSTANS" | "TILBAKEKREVING")[];
+            behandlingstyper: ("AKTIVITETSPLIKT" | "AKTIVITETSPLIKT_11_9" | "DOKUMENT_HÅNDTERING" | "FORDELING" | "FØRSTEGANGSBEHANDLING" | "JOURNALFØRING" | "KLAGE" | "OPPFØLGINGSBEHANDLING" | "REVURDERING" | "SVAR_FRA_ANDREINSTANS" | "TILBAKEKREVING" | "UNDER_18" | "UTENLANDSOPPHOLD")[];
             beskrivelse: string;
             enheter: components["schemas"]["no.nav.aap.oppgave.drift.EnhetDriftRequest"][];
             /** Format: int64 */
@@ -653,7 +653,7 @@ export interface components {
             markeringer: components["schemas"]["no.nav.aap.oppgave.drift.MarkeringDriftRequest"][];
             navn: string;
             /** @enum {string} */
-            type: "ALLE_OPPGAVER" | "GENERELL" | "KVALITETSSIKRING";
+            type: "ALLE_OPPGAVER" | "GENERELL" | "HASTEMARKERING" | "KVALITETSSIKRING";
         };
         "no.nav.aap.oppgave.drift.FilterDriftResponse": {
             avklaringsbehov: components["schemas"]["no.nav.aap.oppgave.drift.AvklaringsbehovDto"][];
@@ -667,7 +667,7 @@ export interface components {
              * @example 2025-04-01
              */
             behandlingOpprettetTom?: string | null;
-            behandlingstyper: ("AKTIVITETSPLIKT" | "AKTIVITETSPLIKT_11_9" | "DOKUMENT_HÅNDTERING" | "FORDELING" | "FØRSTEGANGSBEHANDLING" | "JOURNALFØRING" | "KLAGE" | "OPPFØLGINGSBEHANDLING" | "REVURDERING" | "SVAR_FRA_ANDREINSTANS" | "TILBAKEKREVING")[];
+            behandlingstyper: ("AKTIVITETSPLIKT" | "AKTIVITETSPLIKT_11_9" | "DOKUMENT_HÅNDTERING" | "FORDELING" | "FØRSTEGANGSBEHANDLING" | "JOURNALFØRING" | "KLAGE" | "OPPFØLGINGSBEHANDLING" | "REVURDERING" | "SVAR_FRA_ANDREINSTANS" | "TILBAKEKREVING" | "UNDER_18" | "UTENLANDSOPPHOLD")[];
             beskrivelse: string;
             ekskluderteEnheter: string[];
             ekskluderteMarkeringer: ("AVSLAG_11_5" | "HASTER")[];
@@ -689,7 +689,7 @@ export interface components {
              */
             opprettetTidspunkt: string;
             /** @enum {string} */
-            type: "ALLE_OPPGAVER" | "GENERELL" | "KVALITETSSIKRING";
+            type: "ALLE_OPPGAVER" | "GENERELL" | "HASTEMARKERING" | "KVALITETSSIKRING";
         };
         "no.nav.aap.oppgave.drift.MarkeringDriftRequest": {
             /** @enum {string} */
