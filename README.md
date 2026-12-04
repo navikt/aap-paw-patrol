@@ -12,6 +12,17 @@ Frontendapplikasjon for intern drift av saksbehandlingsapper i AAP
 Du finner bruksanvisning for oppsett av GitHub token her:
 [AAP Sysdoc - Frontend](https://aap-sysdoc.ansatt.nav.no/teknisk/frontend)
 
+### Installere avhengigheter
+
+Prosjektet bruker `pnpm`. Det anbefales å bruke [mise](https://mise.jdx.dev/getting-started.html) for å håndtere dette.
+
+Prosjektet bruker pnpm-versjonen angitt i `package.json`. Sett opp autentisering for
+pnpm mot GitHub Package Registry etter veiledningen over, og kjør:
+
+```sh
+pnpm install
+```
+
 ### Prettier og linting
 
 Prosjektet bruker prettier og eslint. Skru gjerne på "Automatic configuration" for disse i din IDE.
@@ -19,17 +30,17 @@ Prosjektet bruker prettier og eslint. Skru gjerne på "Automatic configuration" 
 For at pre-commit hooks for linting og formatering skal kunne kjøre, må du sette opp Husky med følgende kommando (trengs bare én gang):
 
 ```bash
-  yarn husky
+pnpm exec husky
 ```
 
 ### Typesjekking
 
 ```bash
-yarn tsc
+pnpm run tsc
 ```
 
 Kjører `tsc --noEmit` mot hele prosjektet (alle `.ts`/`.tsx`-filer inkludert `mocks/`-katalogen, se
-`tsconfig.json`). Kommandoen kjører `yarn mock:generate` først, slik at de genererte mock-handlerne
+`tsconfig.json`). Kommandoen kjører `pnpm mock:generate` først, slik at de genererte mock-handlerne
 i `mocks/generated/` (som `mocks/run.ts` importerer fra, og som ikke er sjekket inn i git) finnes
 før typesjekkingen kjøres — også ved første kjøring på en fersk klone.
 
@@ -42,13 +53,13 @@ Kopier `.env-template` til `.env.local`.
 ### Kjøre appen
 
 ```sh
-yarn dev
+pnpm dev
 ```
 
 Eventuelt med kun mock-data (uten at backendene kjører):
 
 ```sh
-yarn dev:mock
+pnpm dev:mock
 ```
 
 ### Oppdatere openapi.json-filer
@@ -57,7 +68,7 @@ Backendenes openapi.json-URL-er er kodet inn i `scripts/update-openapi-specs.mjs
 følgende for å hente ferske spesifikasjoner ned til `openapi/`:
 
 ```sh
-yarn openapi:update
+pnpm openapi:update
 ```
 
 Dette regenererer også TypeScript-typene i `lib/types/generated/` (se under).
@@ -81,28 +92,28 @@ type TidligereVurderingDto =
 For å regenerere typene manuelt (uten å hente nye spesifikasjoner):
 
 ```sh
-yarn openapi:types
+pnpm openapi:types
 ```
 
-Kjør `yarn openapi:update` etter at en backend har endret sitt API, for å sjekke om
+Kjør `pnpm openapi:update` etter at en backend har endret sitt API, for å sjekke om
 håndskrevne typer (f.eks. i `lib/types/`) fortsatt stemmer overens med de genererte.
 
 ### Kjøre lokalt med falske (mockede) backend-svar
 
 Appen kaller flere backend-tjenester (behandlingsflyt, oppgave, meldekort, m.fl.) via URL-er
 konfigurert i `.env.local`. For å kjøre lokalt uten at disse tjenestene faktisk kjører, kan du
-bruke `yarn dev:mock`, som starter én lokal fake-server på `MOCK_API_BASE_URL` (standard:
+bruke `pnpm dev:mock`, som starter én lokal fake-server på `MOCK_API_BASE_URL` (standard:
 `http://localhost:8080`). Serveren svarer med falske, men strukturelt riktige data generert fra
 OpenAPI-spesifikasjoner med
 [msw-auto-mock](https://github.com/zoubingwu/msw-auto-mock)/[MSW](https://mswjs.io).
 
 ```shell
-yarn dev:mock
+pnpm dev:mock
 ```
 
 Dette:
 
-- Genererer mock-handlere fra spesifikasjonene i `openapi/` (`yarn mock:generate`, kjøres
+- Genererer mock-handlere fra spesifikasjonene i `openapi/` (`pnpm mock:generate`, kjøres
   automatisk av `dev:mock`).
 - Starter én HTTP-server for alle mockede backendene på `MOCK_API_BASE_URL` (standard:
   `http://localhost:8080`). Hver backend får sin egen URL-prefiks for å skille like endepunkter.
@@ -113,7 +124,7 @@ Dette:
 - Krever at porten til `MOCK_API_BASE_URL` er ledig — ikke kjør en annen tjeneste der samtidig.
 
 For å legge til en ny backend, legg til én oppføring i `OPENAPI_SPECS` i `openapi.config.mjs`
-med appnavn, OpenAPI-URL og riktig `*_API_BASE_URL` i `envVar`. Kjør deretter `yarn openapi:update`.
+med appnavn, OpenAPI-URL og riktig `*_API_BASE_URL` i `envVar`. Kjør deretter `pnpm openapi:update`.
 Da lastes spesifikasjonen ned til `openapi/` og TypeScript-typene regenereres.
 Den samme oppføringen brukes til å mocke backenden lokalt.
 
@@ -126,7 +137,7 @@ Den samme oppføringen brukes til å mocke backenden lokalt.
 - **Færre endepunkter:** Bruk `--includes` eller `--excludes` i `scripts/generate-mocks.mjs`.
 - **Faste svar mellom kall:** Standard er `--static`. Sett `MOCK_STATIC=false` for nye data per kall.
 
-Kjør `yarn mock:generate` (eller `yarn dev:mock`) etter endringer.
+Kjør `pnpm mock:generate` (eller `pnpm dev:mock`) etter endringer.
 
 ---
 
