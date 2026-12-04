@@ -1,9 +1,9 @@
 import { BodyShort, HStack, Label, Link, List, VStack } from '@navikt/ds-react';
+import { OppdaterIdenterModal } from 'components/drift/person-identer/OppdaterIdenterModal';
+import { TilbakestillRettighetsperiodeModal } from 'components/drift/tilbakestillrettighetsperiode/TilbakestillRettighetsperiodeModal';
 import { FetchJsonBody, hentSakDriftsinfo } from 'lib/clientApi';
 import { formaterDatoForFrontend, formaterDatoMedTidspunktSekunderForFrontend } from 'lib/utils/date';
 import NextLink from 'next/link';
-import { OppdaterIdenterModal } from 'components/drift/person-identer/OppdaterIdenterModal';
-import { TilbakestillRettighetsperiodeModal } from '../tilbakestillrettighetsperiode/TilbakestillRettighetsperiodeModal';
 
 type SakDriftsinfoDTO = FetchJsonBody<ReturnType<typeof hentSakDriftsinfo>>;
 
