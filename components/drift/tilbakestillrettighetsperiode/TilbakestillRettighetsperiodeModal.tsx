@@ -1,4 +1,4 @@
-import { BodyShort, Button, Dialog, VStack } from '@navikt/ds-react';
+import { Button, Dialog, VStack } from '@navikt/ds-react';
 import { ArrowCirclepathReverseIcon } from '@navikt/aksel-icons';
 import { useState } from 'react';
 import { tilbakestillRettighetsperiodeForTrukketSak } from 'lib/clientApi.ts';
