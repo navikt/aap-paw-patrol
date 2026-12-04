@@ -18,7 +18,7 @@ Prosjektet bruker pnpm-versjonen angitt i `package.json`. Sett opp autentisering
 pnpm mot GitHub Package Registry etter veiledningen over, og kjør:
 
 ```sh
-pnpm install --frozen-lockfile
+pnpm install
 ```
 
 ### Prettier og linting
