@@ -10,7 +10,7 @@ type YrkesskadeGrunnlagDriftsinfoDto =
 type VedtakslengdeVurderingDriftsinfoDto =
   components['schemas']['no.nav.aap.behandlingsflyt.drift.VedtakslengdeVurderingDriftsinfoDto'];
 // Kotlin-genererte anonyme klassenavn gir en litt uvanlig skjema-nøkkel her (kan endre seg ved
-// regenerering via `yarn openapi:types` dersom backenden navngir klassen på nytt).
+// regenerering via `pnpm openapi:types` dersom backenden navngir klassen på nytt).
 type DriftRettighetsinfoDto =
   components['schemas']['no.nav.aap.behandlingsflyt.drift.`DriftApiKt$driftApi$1$DriftRettighetsinfoDto`'];
 type TidligereVurderingerDto =
