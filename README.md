@@ -14,6 +14,8 @@ Du finner bruksanvisning for oppsett av GitHub token her:
 
 ### Installere avhengigheter
 
+Prosjektet bruker `pnpm`. Det anbefales å bruke [mise](https://mise.jdx.dev/getting-started.html) for å håndtere dette.
+
 Prosjektet bruker pnpm-versjonen angitt i `package.json`. Sett opp autentisering for
 pnpm mot GitHub Package Registry etter veiledningen over, og kjør:
 
