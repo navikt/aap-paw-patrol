@@ -3,17 +3,23 @@ import { FetchJsonBody, hentSakDriftsinfo } from 'lib/clientApi';
 import { formaterDatoForFrontend, formaterDatoMedTidspunktSekunderForFrontend } from 'lib/utils/date';
 import NextLink from 'next/link';
 import { OppdaterIdenterModal } from 'components/drift/person-identer/OppdaterIdenterModal';
+import { TilbakestillRettighetsperiodeModal } from '../tilbakestillrettighetsperiode/TilbakestillRettighetsperiodeModal';
 
 type SakDriftsinfoDTO = FetchJsonBody<ReturnType<typeof hentSakDriftsinfo>>;
 
 export const SakInfoPanel = ({ sak }: { sak: SakDriftsinfoDTO }) => (
   <VStack gap="space-32" marginBlock="space-0 space-32">
-    <div>
-      <Label>Rettighetsperiode</Label>
-      <BodyShort>
-        {formaterDatoForFrontend(sak.rettighetsperiode.fom)} - {formaterDatoForFrontend(sak.rettighetsperiode.tom)}
-      </BodyShort>
-    </div>
+    <HStack gap="space-8" justify="space-between" align="start">
+      <div>
+        <Label>Rettighetsperiode</Label>
+        <BodyShort>
+          {formaterDatoForFrontend(sak.rettighetsperiode.fom)} - {formaterDatoForFrontend(sak.rettighetsperiode.tom)}
+        </BodyShort>
+      </div>
+      {sak.behandlinger.find((b) => b.vurderingsbehov.find((v) => v === 'SØKNAD_TRUKKET')) && (
+        <TilbakestillRettighetsperiodeModal saksnummer={sak.saksnummer} />
+      )}
+    </HStack>
     <div>
       <Label>Opprettet</Label>
       <BodyShort>{formaterDatoMedTidspunktSekunderForFrontend(sak.opprettetTidspunkt)}</BodyShort>
