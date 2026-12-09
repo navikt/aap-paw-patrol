@@ -11,7 +11,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint app components lib",
-    "tsc": "yarn mock:generate && tsc --noEmit",
+    "tsc": "pnpm mock:generate && tsc --noEmit",
     "test": "vitest --run",
     "run-prettier": "prettier --write ."
   },
@@ -59,9 +59,5 @@
     "*.{js,ts,tsx}": "eslint --cache --fix",
     "*.{js,ts,tsx,css,md}": "prettier --write"
   },
-  "resolutions": {
-    "lodash": "4.18.0",
-    "tar": "7.5.21"
-  },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "pnpm@12.25.1"
 }

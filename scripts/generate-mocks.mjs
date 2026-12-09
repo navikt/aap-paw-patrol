@@ -46,7 +46,7 @@ const maxArrayLength = process.env.MOCK_MAX_ARRAY_LENGTH ?? '3';
 // URL re-fetches sak-info, which - with dynamic mocks - returns a brand new random `behandlinger`
 // list that almost never contains that uuid again, so the page silently shows nothing for it).
 // `--static` bakes one fixed faker-generated response into the handlers file at generate time
-// instead, so ids/relations stay stable across requests until you rerun `yarn mock:generate`.
+// instead, so ids/relations stay stable across requests until you rerun `pnpm mock:generate`.
 // Set MOCK_STATIC=false in .env.local if you specifically want fresh random data per request.
 const useStaticMocks = (process.env.MOCK_STATIC ?? 'true') !== 'false';
 
@@ -106,7 +106,7 @@ for (const { spec } of OPENAPI_SPECS) {
     cliArgs.push('--static');
   }
 
-  const result = spawnSync('yarn', cliArgs, { stdio: 'inherit', cwd: rootDir });
+  const result = spawnSync('pnpm', ['exec', ...cliArgs], { stdio: 'inherit', cwd: rootDir });
 
   if (result.status !== 0) {
     hadError = true;

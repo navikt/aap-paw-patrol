@@ -40,10 +40,7 @@ next-env.d.ts
 .husky/prepare-commit-msg
 .git-co-authors.yaml
 
-# Yarn
-.yarn/install-state.gz
-
-# Auto-generated MSW mock handlers (see scripts/generate-mocks.mjs, `yarn mock:generate`)
+# Auto-generated MSW mock handlers (see scripts/generate-mocks.mjs, `pnpm mock:generate`)
 /mocks/generated/
 
 # IntelliJ

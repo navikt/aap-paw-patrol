@@ -133,7 +133,7 @@ async function startAll() {
 
     const handlersPath = path.join(rootDir, 'mocks', 'generated', mockName, 'handlers.ts');
     if (!existsSync(handlersPath)) {
-      console.warn(`[mocks/run] Skipping ${mockName}: no generated handlers found (run yarn mock:generate first).`);
+      console.warn(`[mocks/run] Skipping ${mockName}: no generated handlers found (run pnpm mock:generate first).`);
       continue;
     }
     const generated = await import(`./generated/${mockName}/handlers.ts`);

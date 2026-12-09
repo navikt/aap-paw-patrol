@@ -3,7 +3,7 @@
  * Generates TypeScript types from the OpenAPI specs in ./openapi using openapi-typescript,
  * and writes them to ./lib/types/generated/<app>.ts.
  *
- * Run standalone with `yarn openapi:types`, or via `yarn openapi:update`, which runs this
+ * Run standalone with `pnpm openapi:types`, or via `pnpm openapi:update`, which runs this
  * automatically after refreshing the specs.
  */
 import { readdirSync } from 'node:fs';
@@ -26,7 +26,7 @@ for (const spec of specs) {
 
   console.log(`[openapi:types] Generating types for ${spec} -> ${path.relative(rootDir, outPath)}`);
 
-  const result = spawnSync('yarn', ['openapi-typescript', specPath, '-o', outPath], {
+  const result = spawnSync('pnpm', ['exec', 'openapi-typescript', specPath, '-o', outPath], {
     stdio: 'inherit',
     cwd: rootDir,
   });

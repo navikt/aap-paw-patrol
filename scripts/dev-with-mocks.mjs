@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Orchestrates `yarn dev:mock`:
+ * Orchestrates `pnpm dev:mock`:
  * 1. Generates MSW handlers from ./openapi (see generate-mocks.mjs).
  * 2. Starts the standalone fake-backend HTTP server (mocks/run.ts) as a child process.
  * 3. Starts `next dev --turbopack` as a child process.
@@ -70,7 +70,7 @@ const mockServers = spawn('node', ['--experimental-strip-types', 'mocks/run.ts']
 });
 children.push(mockServers);
 
-const nextDev = spawn('yarn', ['next', 'dev', '--turbopack'], {
+const nextDev = spawn('pnpm', ['exec', 'next', 'dev', '--turbopack'], {
   stdio: 'inherit',
   cwd: rootDir,
 });
