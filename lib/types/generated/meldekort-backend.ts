@@ -514,6 +514,11 @@ export interface components {
              * Format: date-time
              * @example 2025-04-01T10:30:00Z
              */
+            sendtTidspunkt?: string | null;
+            /**
+             * Format: date-time
+             * @example 2025-04-01T10:30:00Z
+             */
             sistEndret: string;
             status: string;
             typeVarsel: string;
