@@ -32,6 +32,7 @@ export const MeldekortVarsler = ({ varsler }: { varsler: Varsel[] }) => {
               <Table.HeaderCell scope="col">Sendingstidspunkt</Table.HeaderCell>
               <Table.HeaderCell scope="col">Opprettet</Table.HeaderCell>
               <Table.HeaderCell scope="col">Sist endret</Table.HeaderCell>
+              <Table.HeaderCell scope="col">Sendt tidspunkt</Table.HeaderCell>
             </Table.Row>
           </Table.Header>
           <Table.Body>
@@ -45,6 +46,9 @@ export const MeldekortVarsler = ({ varsler }: { varsler: Varsel[] }) => {
                 <Table.DataCell>{formaterDatoMedTidspunktSekunderForFrontend(varsel.sendingstidspunkt)}</Table.DataCell>
                 <Table.DataCell>{formaterDatoMedTidspunktSekunderForFrontend(varsel.opprettet)}</Table.DataCell>
                 <Table.DataCell>{formaterDatoMedTidspunktSekunderForFrontend(varsel.sistEndret)}</Table.DataCell>
+                <Table.DataCell>
+                  {varsel.sendtTidspunkt ? formaterDatoMedTidspunktSekunderForFrontend(varsel.sendtTidspunkt) : '-'}
+                </Table.DataCell>
               </Table.Row>
             ))}
           </Table.Body>

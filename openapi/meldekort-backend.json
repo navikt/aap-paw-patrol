@@ -228,6 +228,12 @@
             "nullable": false,
             "type": "string"
           },
+          "sendtTidspunkt": {
+            "example": "2025-04-01T10:30:00Z",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
           "sistEndret": {
             "example": "2025-04-01T10:30:00Z",
             "format": "date-time",
@@ -544,7 +550,7 @@
   "info": {
     "description": "For å teste API i dev, besøk\n<a href=\"https://tokenx-token-generator.intern.dev.nav.no/api/obo?aud=dev-gcp:aap:meldekort-backend\">Token Generator</a> for å få token.",
     "title": "AAP - Meldekort",
-    "version": "edd0f62e2a495e90a32cd5bfbc40b94b2aba20b3"
+    "version": "6e51d1ccce1c2b2ae7f2771e7ed5e6e44d6906b1"
   },
   "openapi": "3.0.0",
   "paths": {
