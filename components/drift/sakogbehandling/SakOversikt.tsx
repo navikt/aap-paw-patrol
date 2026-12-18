@@ -12,7 +12,7 @@ import { MottatteDokumenter } from 'components/drift/sakogbehandling/dokumenter/
 import { Dialogmeldinger } from 'components/drift/sakogbehandling/dialogmeldinger/Dialogmeldinger';
 import { Meldekort } from 'components/drift/sakogbehandling/meldekort/Meldekort';
 import { BrevBestillinger } from 'components/drift/sakogbehandling/brev/BrevBestillinger';
-import { UtbetalingPanel } from 'components/drift/sakogbehandling/utbetaling/UtbetalingPanel';
+import { Utbetalingsmeldinger } from 'components/drift/utbetaling/Utbetalingsmeldinger';
 import { useSearchParams } from 'next/navigation';
 
 type SakDriftsinfoDTO = FetchJsonBody<ReturnType<typeof hentSakDriftsinfo>>;
@@ -90,7 +90,7 @@ export const SakOversikt = ({ saksnummer, harDriftTilgang }: { saksnummer: strin
       </HStack>
 
       <Box borderColor="neutral-subtle" borderWidth="1 0 0 0" height="90vh" background="default">
-        <HGrid columns="1fr 4fr" height="100%">
+        <HGrid columns="1fr minmax(0, 4fr)" height="100%">
           <Box background="default" padding="space-16" borderColor="neutral-subtle" borderWidth="0 1 0 0" height="100%">
             <VStack gap="space-16">
               {error && (
@@ -136,7 +136,18 @@ export const SakOversikt = ({ saksnummer, harDriftTilgang }: { saksnummer: strin
               <BrevBestillinger saksnummer={saksnummer} />
             </Tabs.Panel>
             <Tabs.Panel value={Tab.UTBETALING}>
-              <UtbetalingPanel saksnummer={saksnummer} />
+              {tab === Tab.UTBETALING && (
+                <Box
+                  background="neutral-soft"
+                  padding="space-16"
+                  margin="space-16"
+                  borderRadius="16"
+                  borderColor="neutral-subtle"
+                  borderWidth="1"
+                >
+                  <Utbetalingsmeldinger key={saksnummer} saksnummerForSak={saksnummer} />
+                </Box>
+              )}
             </Tabs.Panel>
           </Tabs>
         </HGrid>
