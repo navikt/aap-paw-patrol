@@ -321,6 +321,16 @@ export function triggProsesserbehandlingIPostmottak(
   );
 }
 
+export function kjørFraStegIPostmottak(
+  referanse: string,
+  steg: string
+): FetchResult<PostmottakPaths['/api/drift/behandling/{referanse}/kjor-fra-steg']['post']> {
+  return fetchTyped<PostmottakPaths['/api/drift/behandling/{referanse}/kjor-fra-steg']['post']>(
+    `/api/drift/postmottak/${referanse}/kjor-fra-steg`,
+    { method: 'POST', body: JSON.stringify({ steg }) }
+  );
+}
+
 export function hentJournalpostInfo(
   journalpostId: string
 ): FetchResult<PostmottakPaths['/api/drift/journalpost/{referanse}/info']['get']> {

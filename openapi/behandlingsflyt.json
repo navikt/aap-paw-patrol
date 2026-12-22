@@ -393,6 +393,7 @@
                 "FRITAK_MELDEPLIKT",
                 "G_REGULERING",
                 "HELHETLIG_VURDERING",
+                "INNHENT_NYTT_INNTEKTSGRUNNLAG",
                 "INSTITUSJONSOPPHOLD",
                 "INSTITUSJONSOPPHOLD_HELSEINSTITUSJON",
                 "INSTITUSJONSOPPHOLD_SONING",
@@ -2026,7 +2027,7 @@
   "info": {
     "description": "For å teste API i dev, besøk\n<a href=\"https://azure-token-generator.intern.dev.nav.no/api/m2m?aud=dev-gcp:aap:behandlingsflyt\">Token Generator</a> for å få token.",
     "title": "AAP - Behandlingsflyt",
-    "version": "b6031fdb5bf265c694c39a17bf78b87e60f0d32b"
+    "version": "60e82cf5b7c7c9cff5616d37d59eff13c239bede"
   },
   "openapi": "3.0.0",
   "paths": {

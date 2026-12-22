@@ -287,6 +287,12 @@ export const triggProsesserBehandlingIPostmottak = async (referanse: string) => 
   return await fetchProxy<undefined>(url, scope, 'POST', {});
 };
 
+export const kjørFraStegIPostmottak = async (referanse: string, steg: string) => {
+  const { baseUrl, scope } = await getBaseUrlAndScopeForApp('postmottak');
+  const url = `${baseUrl}/api/drift/behandling/${referanse}/kjor-fra-steg`;
+  return await fetchProxy<undefined>(url, scope, 'POST', { steg });
+};
+
 export const kopierJournalpostIPostmottak = async (referanse: string) => {
   const { baseUrl, scope } = await getBaseUrlAndScopeForApp('postmottak');
   const url = `${baseUrl}/api/drift/journalpost/${referanse}/kopier-journalpost`;

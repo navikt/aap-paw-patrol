@@ -9,6 +9,7 @@ import { useState } from 'react';
 
 import { AvklaringsbehovInfo } from 'components/drift/sakogbehandling/avklaringsbehov/AvklaringsbehovInfo';
 import { Oppgaver } from 'components/drift/sakogbehandling/oppgave/Oppgaver';
+import { KjørFraStegPostmottak } from 'components/drift/postmottak/behandlinger/KjørFraStegPostmottak';
 
 type JournalpostInfoDTO = FetchJsonBody<ReturnType<typeof hentJournalpostInfo>>;
 type PostmottakBehandling = JournalpostInfoDTO['behandlinger'][number];
@@ -17,6 +18,7 @@ type PostmottakAvklaringsbehov = PostmottakBehandling['avklaringsbehov'][number]
 enum BehandlingTab {
   AVKLARINGSBEHOV = 'AVKLARINGSBEHOV',
   OPPGAVER = 'OPPGAVER',
+  KJØR_FRA_STEG = 'KJØR_FRA_STEG',
 }
 
 function mapTilForenkletAvklaringsbehov(behov: PostmottakAvklaringsbehov): ForenkletAvklaringsbehov {
@@ -105,6 +107,7 @@ export const BehandlingerPanel = ({ behandlinger }: { behandlinger: PostmottakBe
             <Tabs.List>
               <Tabs.Tab value={BehandlingTab.AVKLARINGSBEHOV} label="Avklaringsbehov" />
               <Tabs.Tab value={BehandlingTab.OPPGAVER} label="Oppgaver" />
+              <Tabs.Tab value={BehandlingTab.KJØR_FRA_STEG} label="Kjør fra steg" />
             </Tabs.List>
             <Tabs.Panel value={BehandlingTab.AVKLARINGSBEHOV}>
               <Box padding="space-16">
@@ -115,6 +118,11 @@ export const BehandlingerPanel = ({ behandlinger }: { behandlinger: PostmottakBe
             </Tabs.Panel>
             <Tabs.Panel value={BehandlingTab.OPPGAVER}>
               <Oppgaver behandlingsreferanse={valgtBehandling.referanse} />
+            </Tabs.Panel>
+            <Tabs.Panel value={BehandlingTab.KJØR_FRA_STEG}>
+              <Box padding="space-16">
+                <KjørFraStegPostmottak key={valgtBehandling.referanse} behandling={valgtBehandling} />
+              </Box>
             </Tabs.Panel>
           </Tabs>
         </Box>
