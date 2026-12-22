@@ -645,7 +645,7 @@ export interface components {
              * @example 2025-04-01
              */
             behandlingOpprettetTom?: string | null;
-            behandlingstyper: ("AKTIVITETSPLIKT" | "AKTIVITETSPLIKT_11_9" | "DOKUMENT_HÅNDTERING" | "FORDELING" | "FØRSTEGANGSBEHANDLING" | "JOURNALFØRING" | "KLAGE" | "OPPFØLGINGSBEHANDLING" | "REVURDERING" | "SVAR_FRA_ANDREINSTANS" | "TILBAKEKREVING" | "UNDER_18" | "UTENLANDSOPPHOLD")[];
+            behandlingstyper: ("AKTIVITETSPLIKT" | "AKTIVITETSPLIKT_11_9" | "ARENA_UNNTAK_11_12" | "DOKUMENT_HÅNDTERING" | "FORDELING" | "FØRSTEGANGSBEHANDLING" | "JOURNALFØRING" | "KLAGE" | "OPPFØLGINGSBEHANDLING" | "REVURDERING" | "SVAR_FRA_ANDREINSTANS" | "TILBAKEKREVING" | "UNDER_18" | "UTENLANDSOPPHOLD")[];
             beskrivelse: string;
             enheter: components["schemas"]["no.nav.aap.oppgave.drift.EnhetDriftRequest"][];
             /** Format: int64 */
@@ -667,10 +667,10 @@ export interface components {
              * @example 2025-04-01
              */
             behandlingOpprettetTom?: string | null;
-            behandlingstyper: ("AKTIVITETSPLIKT" | "AKTIVITETSPLIKT_11_9" | "DOKUMENT_HÅNDTERING" | "FORDELING" | "FØRSTEGANGSBEHANDLING" | "JOURNALFØRING" | "KLAGE" | "OPPFØLGINGSBEHANDLING" | "REVURDERING" | "SVAR_FRA_ANDREINSTANS" | "TILBAKEKREVING" | "UNDER_18" | "UTENLANDSOPPHOLD")[];
+            behandlingstyper: ("AKTIVITETSPLIKT" | "AKTIVITETSPLIKT_11_9" | "ARENA_UNNTAK_11_12" | "DOKUMENT_HÅNDTERING" | "FORDELING" | "FØRSTEGANGSBEHANDLING" | "JOURNALFØRING" | "KLAGE" | "OPPFØLGINGSBEHANDLING" | "REVURDERING" | "SVAR_FRA_ANDREINSTANS" | "TILBAKEKREVING" | "UNDER_18" | "UTENLANDSOPPHOLD")[];
             beskrivelse: string;
             ekskluderteEnheter: string[];
-            ekskluderteMarkeringer: ("AVSLAG_11_5" | "HASTER")[];
+            ekskluderteMarkeringer: ("AVSLAG_11_5" | "HASTER" | "KLAR_TIL_BEHANDLING")[];
             endretAv?: string | null;
             /**
              * Format: date-time
@@ -680,7 +680,7 @@ export interface components {
             /** Format: int64 */
             id: number;
             inkluderteEnheter: string[];
-            inkluderteMarkeringer: ("AVSLAG_11_5" | "HASTER")[];
+            inkluderteMarkeringer: ("AVSLAG_11_5" | "HASTER" | "KLAR_TIL_BEHANDLING")[];
             navn: string;
             opprettetAv: string;
             /**
@@ -695,7 +695,7 @@ export interface components {
             /** @enum {string} */
             filtermodus: "EKSKLUDER" | "INKLUDER";
             /** @enum {string} */
-            type: "AVSLAG_11_5" | "HASTER";
+            type: "AVSLAG_11_5" | "HASTER" | "KLAR_TIL_BEHANDLING";
         };
         "no.nav.aap.oppgave.drift.OppgaveDriftsinfoDTO": {
             avklaringsbehovKode: string;

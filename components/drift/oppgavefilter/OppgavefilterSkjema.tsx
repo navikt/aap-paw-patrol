@@ -51,11 +51,12 @@ function mapTilMarkeringer(
   ];
 }
 
-const MARKERINGER: MarkeringForBehandling[] = ['HASTER', 'AVSLAG_11_5'];
+const MARKERINGER: MarkeringForBehandling[] = ['HASTER', 'AVSLAG_11_5', 'KLAR_TIL_BEHANDLING'];
 
 const markeringLabel: Record<MarkeringForBehandling, string> = {
   HASTER: 'Haster',
   AVSLAG_11_5: 'Avslag § 11-5',
+  KLAR_TIL_BEHANDLING: 'Klar til behandling',
 };
 
 export const OppgavefilterSkjema = ({ eksisterendeFilter, alleAvklaringsbehov, onLagret, onAvbryt }: Props) => {

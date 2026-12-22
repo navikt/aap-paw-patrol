@@ -243,6 +243,7 @@
               "enum": [
                 "AKTIVITETSPLIKT",
                 "AKTIVITETSPLIKT_11_9",
+                "ARENA_UNNTAK_11_12",
                 "DOKUMENT_HÅNDTERING",
                 "FORDELING",
                 "FØRSTEGANGSBEHANDLING",
@@ -339,6 +340,7 @@
               "enum": [
                 "AKTIVITETSPLIKT",
                 "AKTIVITETSPLIKT_11_9",
+                "ARENA_UNNTAK_11_12",
                 "DOKUMENT_HÅNDTERING",
                 "FORDELING",
                 "FØRSTEGANGSBEHANDLING",
@@ -374,7 +376,8 @@
             "items": {
               "enum": [
                 "AVSLAG_11_5",
-                "HASTER"
+                "HASTER",
+                "KLAR_TIL_BEHANDLING"
               ],
               "nullable": false,
               "type": "string"
@@ -409,7 +412,8 @@
             "items": {
               "enum": [
                 "AVSLAG_11_5",
-                "HASTER"
+                "HASTER",
+                "KLAR_TIL_BEHANDLING"
               ],
               "nullable": false,
               "type": "string"
@@ -472,7 +476,8 @@
           "type": {
             "enum": [
               "AVSLAG_11_5",
-              "HASTER"
+              "HASTER",
+              "KLAR_TIL_BEHANDLING"
             ],
             "nullable": false,
             "type": "string"
@@ -1186,6 +1191,9 @@
               "BEHANDLINGSFLYT"
             ]
           }
+        ],
+        "tags": [
+          "Tilgangkontrollert"
         ]
       }
     },

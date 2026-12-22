@@ -32,6 +32,7 @@ type MarkeringForBehandling = FilterDriftsinfoDTO['inkluderteMarkeringer'][numbe
 const markeringLabel: Record<MarkeringForBehandling, string> = {
   HASTER: 'Haster',
   AVSLAG_11_5: 'Avslag § 11-5',
+  KLAR_TIL_BEHANDLING: 'Klar til behandling',
 };
 
 const MarkeringerVisning = ({
