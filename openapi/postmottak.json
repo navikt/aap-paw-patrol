@@ -668,6 +668,37 @@
         ],
         "type": "object"
       },
+      "no.nav.aap.postmottak.api.drift.KjorFraSteg": {
+        "nullable": false,
+        "properties": {
+          "steg": {
+            "enum": [
+              "AVKLAR_FORDELING",
+              "AVKLAR_FORDELING_VIDERESEND",
+              "AVKLAR_SAK",
+              "AVKLAR_TEMA",
+              "AVKLAR_UNDER18",
+              "AVKLAR_UNDER18_SAMTYKKE",
+              "DIGITALISER_DOKUMENT",
+              "ENDELIG_JOURNALFØRING",
+              "IVERKSETTES",
+              "OPPRETT_UNDER18_DOKUMENTBEHANDLINGER",
+              "OPPRETT_UNDER18_SAK",
+              "OVERLEVER_TIL_FAGSYSTEM",
+              "SETT_FAGSAK",
+              "START_BEHANDLING",
+              "UDEFINERT",
+              "VIDERESEND"
+            ],
+            "nullable": false,
+            "type": "string"
+          }
+        },
+        "required": [
+          "steg"
+        ],
+        "type": "object"
+      },
       "no.nav.aap.postmottak.api.drift.OverleveringsvurderingDriftsinfo": {
         "nullable": false,
         "properties": {
@@ -1378,32 +1409,35 @@
         ]
       }
     },
-    "/api/drift/sak/{saksnummer}/journalposter": {
-      "get": {
+    "/api/drift/behandling/{referanse}/kjor-fra-steg": {
+      "post": {
         "parameters": [
           {
             "deprecated": false,
-            "description": "saksnummer",
+            "description": "referanse",
             "explode": false,
             "in": "path",
-            "name": "saksnummer",
+            "name": "referanse",
             "required": true,
             "schema": {
+              "format": "uuid",
               "nullable": false,
               "type": "string"
             },
             "style": "simple"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/no.nav.aap.postmottak.api.drift.KjorFraSteg"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/no.nav.aap.postmottak.api.drift.SakJournalposterDto"
-                }
-              }
-            },
             "description": "OK"
           }
         },
@@ -1439,6 +1473,47 @@
         ],
         "responses": {
           "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "jwtAuth": [
+              "BEHANDLINGSFLYT"
+            ]
+          }
+        ],
+        "tags": [
+          "Tilgangkontrollert"
+        ]
+      }
+    },
+    "/api/drift/sak/{saksnummer}/journalposter": {
+      "get": {
+        "parameters": [
+          {
+            "deprecated": false,
+            "description": "saksnummer",
+            "explode": false,
+            "in": "path",
+            "name": "saksnummer",
+            "required": true,
+            "schema": {
+              "nullable": false,
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/no.nav.aap.postmottak.api.drift.SakJournalposterDto"
+                }
+              }
+            },
             "description": "OK"
           }
         },
